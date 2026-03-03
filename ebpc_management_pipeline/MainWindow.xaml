@@ -1,0 +1,108 @@
+﻿<Window x:Class="ebpc_management_pipeline.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ebpc_management_pipeline"
+        xmlns:vms="clr-namespace:ebpc_management_pipeline.ViewModels"
+        xmlns:views="clr-namespace:ebpc_management_pipeline.Views"
+        mc:Ignorable="d"
+        Title="MainWindow" MinHeight="450" MinWidth="800">
+
+    <Window.Resources>
+        <!-- commented out to remove errors for current version-->
+        <DataTemplate DataType="{x:Type vms:PendingRequestsViewModel}">
+            <views:PendingRequestsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vms:RequestsDatabaseViewModel}">
+            <views:RequestsDatabaseView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vms:StatisticsReportsViewModel}">
+            <views:StatisticsReportsView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vms:ActivityLogViewModel}">
+            <views:ActivityLogView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vms:AdminViewModel}">
+            <views:AdminView/>
+        </DataTemplate>
+
+        <Style TargetType="RadioButton" x:Key="MenuButton">
+            <Setter Property="MinHeight" Value="50"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type RadioButton}">
+                        <Border Height="{TemplateBinding Height}"
+                            Width="{TemplateBinding Width}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left" Margin="30 0 0 0"/>
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="IsChecked" Value="True">
+                    <Setter Property="Background" Value="#99aac2"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+                <Trigger Property="IsMouseOver" Value="True">
+                    <Setter Property="Background" Value="#99aac2"/>
+                    <Setter Property="Foreground" Value="Black"/>
+                </Trigger>
+                <MultiTrigger>
+                    <MultiTrigger.Conditions>
+                        <Condition Property="IsMouseOver" Value="False"/>
+                        <Condition Property="IsChecked" Value="False"/>
+                    </MultiTrigger.Conditions>
+                    <Setter Property="Background" Value="Transparent"/>
+                </MultiTrigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+
+
+    <Grid Background="#99aac2">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="8*"/>
+        </Grid.ColumnDefinitions>
+        
+        <StackPanel Background="#273952">
+            <TextBlock Text="EBPC Request Manager" Foreground="White" HorizontalAlignment="Center" MinHeight="100" FontSize="22" TextWrapping="Wrap" Margin="20 40"/>
+
+            <!--- commented out to remove errors for current version-->
+            <RadioButton Content="Pending requests" Style="{StaticResource MenuButton}"
+                    Command="{Binding SelectPageCommand}" 
+                    CommandParameter="{x:Static vms:PageName.PendingRequests}" Cursor="Hand"/>
+
+            <RadioButton Content="Requests database" Style="{StaticResource MenuButton}"
+                    Command="{Binding SelectPageCommand}" 
+                    CommandParameter="{x:Static vms:PageName.RequestsDatabase}" Cursor="Hand"/> 
+            
+            <RadioButton Content="Statistics and reports" Style="{StaticResource MenuButton}"
+                         Command="{Binding SelectPageCommand}" 
+                         CommandParameter="{x:Static vms:PageName.StatsReport}" Cursor="Hand"/>
+            <RadioButton Content="Activity log" Style="{StaticResource MenuButton}"
+                         Command="{Binding SelectPageCommand}" 
+                         CommandParameter="{x:Static vms:PageName.ActivityLog}" Cursor="Hand"/>
+            <RadioButton Content="Admin" Style="{StaticResource MenuButton}"
+                         Command="{Binding SelectPageCommand}" 
+                         CommandParameter="{x:Static vms:PageName.Admin}" Cursor="Hand"/>
+        </StackPanel>
+
+        <DockPanel Grid.Column="1">
+            <DockPanel DockPanel.Dock="Top" LastChildFill="False" MinHeight="50" Background="#bcc7d7">
+                <DockPanel DockPanel.Dock="Right">
+                    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal"  Margin="20 20 20 0">
+                        <TextBlock Text="{Binding User.Firstname}" FontSize="16" Foreground="#273952" Padding="0 5" />
+                        <TextBlock Text="{Binding User.Lastname}" FontSize="16" Foreground="#273952" Padding="5" />
+                    </StackPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="{Binding User.Email}" Margin="20 0 20 20" FontSize="16" Foreground="#273952"/>
+                </DockPanel>
+            </DockPanel>
+            <ContentControl DockPanel.Dock="Top" Content="{Binding SelectedPage}"/>
+        </DockPanel>
+    </Grid>
+</Window>

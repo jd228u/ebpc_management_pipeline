@@ -1,0 +1,147 @@
+﻿<UserControl x:Class="ebpc_management_pipeline.Views.StatisticsReportsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:ebpc_management_pipeline.Views" xmlns:viewmodels="clr-namespace:ebpc_management_pipeline.ViewModels" d:DataContext="{d:DesignInstance Type=viewmodels:StatisticsReportsViewModel}"
+             mc:Ignorable="d" 
+             d:DesignHeight="550" d:DesignWidth="1100">
+    
+    <Canvas x:Name="_mainFrame" >
+        <DockPanel Margin="20" Width="1060">
+            
+            <StackPanel>
+            <!-- Requests received -->
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                    <TextBlock Grid.Column="0" Text="Requests received" FontSize="18" Foreground="#FF273952" FontWeight="Bold"/>
+                    <!-- Print Button -->
+                    <Button Grid.Column="1" Name="printBtn" HorizontalAlignment="Right" MinHeight="30" Width="50"  Content="Print" Click="Print_Click" Cursor="Hand" FontWeight="Bold" ></Button>
+                </Grid>
+                    
+                <Grid Margin="0 20 0 0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" >
+                        <TextBlock Text="Last 7 Days" Margin="0,0,0,10" FontSize="16" TextAlignment="Center" TextDecorations="Underline" />
+                    <!-- Connect to query -->
+                        <TextBlock Text="{Binding ReqRec_7days}" FontSize="14" TextAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <!-- Funtion for month name? -->
+                        <TextBlock Text="Current Month" Margin="0,0,0,10" FontSize="16" TextAlignment="Center" TextDecorations="Underline"/>
+                    <!-- Connect to query -->
+                        <TextBlock Text="{Binding ReqRec_currentmonth}" FontSize="14" TextAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                        <TextBlock Text="Last 30 days"  Margin="0,0,0,10" FontSize="16" TextAlignment="Center" TextDecorations="Underline"/>
+                    <!-- Connect to query -->
+                        <TextBlock Text="{Binding ReqRec_30days}" FontSize="14" TextAlignment="Center"/>
+                </StackPanel>
+                    <StackPanel Grid.Column="3">
+                        <TextBlock Text="This year"  Margin="0,0,0,10" FontSize="16" TextAlignment="Center" TextDecorations="Underline"/>
+                        <!-- Connect to query -->
+                        <TextBlock Text="{Binding ReqRec_365days}" FontSize="14" TextAlignment="Center"/>
+                    </StackPanel>
+                </Grid>
+            <Rectangle HorizontalAlignment="Stretch" Fill="#bcc7d7" Height="2" Margin="0 20 0 10"/>
+
+            <!-- Outcomes -->
+                <TextBlock Text="Outcomes" FontSize="18" Foreground="#FF273952" FontWeight="Bold"/>
+            <Grid Margin="0 20 0 0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                        <TextBlock Text="Accepted and Assigned" Margin="0,0,0,10" FontSize="16" TextAlignment="Center" TextDecorations="Underline"/>
+                    <!-- Connect to query -->
+                        <TextBlock Text="{Binding Outcome_acceptedassigned}" FontSize="14" TextAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                        <TextBlock Text="Requests for info" Margin="0,0,0,10" FontSize="16" TextAlignment="Center" TextDecorations="Underline"/>
+                    <!-- Connect to query -->
+                        <TextBlock Text="{Binding Outcome_reqforinfo}" FontSize="14" TextAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                        <TextBlock Text="Rejected" Margin="0,0,0,10" FontSize="16" TextAlignment="Center" TextDecorations="Underline"/>
+                    <!-- Connect to query -->
+                        <TextBlock Text="{Binding Outcome_rejected}" FontSize="14" TextAlignment="Center"/>
+                </StackPanel>
+                <!-- Space left for an extra -->
+            </Grid>
+            <Rectangle HorizontalAlignment="Stretch" Fill="#bcc7d7" Height="2" Margin="0 20 0 10"/>
+
+            <!-- Timing -->
+                <TextBlock Text="Timing" FontSize="18" Foreground="#FF273952" FontWeight="Bold"/>
+            <Grid Margin="0 20 0 0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                        <TextBlock Text="Avg response time to pending requests" TextWrapping="WrapWithOverflow" Margin="0,0,0,10" FontSize="16" TextAlignment="Center" TextDecorations="Underline"/>
+                    <!-- Connect to query -->
+                        <TextBlock Text="{Binding Timing_avgresponse}" FontSize="14" TextAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                        <TextBlock Text="Avg response time for more info requests" TextWrapping="WrapWithOverflow" Margin="0,0,0,10" FontSize="16" TextAlignment="Center" TextDecorations="Underline"/>
+                    <!-- Connect to query -->
+                        <TextBlock Text="{Binding Timing_inforesponse}" FontSize="14" TextAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                        <TextBlock Text="Avg time from submission to assignment" TextWrapping="WrapWithOverflow" Margin="0,0,0,10" FontSize="16" TextAlignment="Center" TextDecorations="Underline"/>
+                    <!-- Connect to query -->
+                        <TextBlock Text="{Binding Timing_avgassignment}" FontSize="14" TextAlignment="Center"/>
+                </StackPanel>
+                <!-- Space left for an extra -->
+            </Grid>
+            <Rectangle HorizontalAlignment="Stretch" Fill="#bcc7d7" Height="2" Margin="0 20 0 10"/>
+
+            <!-- Request Types -->
+                <TextBlock Text="Frequent themes" FontSize="18" Foreground="#FF273952" FontWeight="Bold"/>
+            <Grid Margin="0 20 0 0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0">
+                        <TextBlock Text="Most frequent request types" Margin="0,0,0,10" FontSize="16" TextAlignment="Center" TextDecorations="Underline"/>
+                    <!-- Connect to query -->
+                        <TextBlock Text="{Binding Freq_requestTypes[0]}" FontSize="14" TextAlignment="Center"/>
+                        <TextBlock Text="{Binding Freq_requestTypes[1]}" FontSize="14" TextAlignment="Center"/>
+                        <TextBlock Text="{Binding Freq_requestTypes[2]}" FontSize="14" TextAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1">
+                    <!-- Funtion for month name? -->
+                        <TextBlock Text="Most frequent types info requested" Margin="0,0,0,10" FontSize="16" TextAlignment="Center" TextDecorations="Underline"/>
+                    <!-- Connect to query -->
+                        <TextBlock Text="{Binding Freq_infoRequestedTypes[0]}" FontSize="14" TextAlignment="Center"/>
+                        <TextBlock Text="{Binding Freq_infoRequestedTypes[1]}" FontSize="14" TextAlignment="Center"/>
+                        <TextBlock Text="{Binding Freq_infoRequestedTypes[2]}" FontSize="14" TextAlignment="Center"/>
+                </StackPanel>
+                <StackPanel Grid.Column="2">
+                        <TextBlock Text="Most frequent rejection reasons" Margin="0,0,0,10" FontSize="16" TextAlignment="Center" TextDecorations="Underline"/>
+                    <!-- Connect to query -->
+                        <TextBlock Text="{Binding Freq_rejectionReason[0]}" FontSize="14" TextAlignment="Center"/>
+                        <TextBlock Text="{Binding Freq_rejectionReason[1]}" FontSize="14" TextAlignment="Center"/>
+                        <TextBlock Text="{Binding Freq_rejectionReason[2]}" FontSize="14" TextAlignment="Center"/>
+                </StackPanel>
+                <!-- Space left for an extra -->
+            </Grid>
+                <Rectangle HorizontalAlignment="Stretch" Fill="#bcc7d7" Height="2" Margin="0 20 0 10"/>
+            </StackPanel>
+    </DockPanel>
+    </Canvas>
+</UserControl>
+    

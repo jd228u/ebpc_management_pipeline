@@ -1,0 +1,39 @@
+﻿<Window x:Class="ebpc_management_pipeline.NeedHelpWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Reset Your Password" Height="200" Width="300" WindowStartupLocation="CenterScreen">
+    <DockPanel>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+            <!-- Enter email -->
+            <StackPanel Grid.Row="0" Margin="20" Visibility="{Binding EmailVisibility}" >
+                <TextBlock TextAlignment="Center" TextWrapping="Wrap" Text="1. Enter your email address to reset your password."/>
+                <TextBox Name="email" Margin="10" Text="{Binding Email}" />
+                <Button Name="reset"  Margin="10" Content="Submit email" Command="{Binding SubmitEmailCommand}" Width="100px"/>
+            </StackPanel>
+            
+            <!-- Enter code from email -->
+            <StackPanel Grid.Row="1"  Margin="30" Visibility="{Binding CodeVisibility}">
+                <TextBlock TextWrapping="Wrap" Text="2. Please enter the code you received" Margin="10" TextAlignment="Center"  />
+                <TextBox  TextWrapping="Wrap" Text="{Binding CodeProvided}" Width="100px"/>
+                <Button Margin="10" Content="Submit Code" Command="{Binding SubmitCodeCommand}" />
+            </StackPanel>
+            
+            <!-- Enter new password -->
+            <StackPanel Grid.Row="2" Margin="20" Visibility="{Binding PWVisibility}">
+                <TextBlock TextAlignment="Center" TextWrapping="Wrap" Text="3. Please enter your new password"/>
+                <TextBox  Margin="10" Text="{Binding UserPassword}" />
+                <Button  Margin="10" Content="Save Password" Width="100px" Command="{Binding SavePWCommand}"/>
+            </StackPanel>
+        </Grid>
+    </DockPanel>
+</Window>

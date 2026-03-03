@@ -1,0 +1,236 @@
+﻿<Window x:Class="ebpc_management_pipeline.RequestWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:ebpc_management_pipeline"
+        xmlns:vms="clr-namespace:ebpc_management_pipeline.ViewModels"
+        xmlns:views="clr-namespace:ebpc_management_pipeline.Views" d:DataContext="{d:DesignInstance Type=vms:RequestViewModel}"
+        mc:Ignorable="d"
+        Title="RequestWindow" Height="800" Width="1100" WindowStartupLocation="CenterScreen">
+
+    <Window.Resources>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="3"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type TextBox}">
+                        <Border Background="White" CornerRadius="5" BorderThickness="1" BorderBrush="#d3d7dc">
+                            <ScrollViewer x:Name="PART_ContentHost" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Foreground" Value="#253e58"/>
+            <Setter Property="Background" Value="#eaeef2"/>
+            <Style.Resources>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="10"/>
+                </Style>
+            </Style.Resources>
+        </Style>
+    </Window.Resources>
+
+
+    <DockPanel LastChildFill="True" Background="#253e58" 
+                >
+        <!-- Page title text -->
+        <StackPanel DockPanel.Dock="Top" Background="#253e58" >
+            <TextBlock Text="EBPC Request Form" FontSize="40" FontWeight="DemiBold" Margin="0 50 0 20" HorizontalAlignment="Center" Foreground="White" ></TextBlock>
+            <TextBlock FontSize="14" Foreground="White" Margin="10" Width="900" HorizontalAlignment="Center" TextWrapping="Wrap">
+                        <Run Text="To submit a research, evaluation or data request to EBPC, please fill in the mandatory fields marked with red asterisks ("/>
+                        <Run Text="*" Foreground="Red" />
+                        <Run Text=") and as many of the other fields as you are able."/>
+            </TextBlock>
+        </StackPanel>
+        <DockPanel DockPanel.Dock="Bottom" LastChildFill="False">
+            <Button x:Name="submitFormBtn" DockPanel.Dock="Right" Content="Submit"
+                    Width="100" Height="45" FontSize="16" Margin="100 0 100 50"  HorizontalAlignment="Center" VerticalAlignment="Center"
+                    Command="{Binding SubmitCommand}" Cursor="Hand"  />
+        </DockPanel>
+       
+        <TabControl Background="#eaeef2" Height="400" Width="900" HorizontalContentAlignment="Stretch">
+            <TabControl.Resources>
+                <Style TargetType="TabItem">
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="TabItem">
+                                <Border Name="Border" Width="120" Height="40" CornerRadius="10 10 0 0">
+                                    <ContentPresenter x:Name="ContentSite"
+                                            VerticalAlignment="Center"
+                                            HorizontalAlignment="Center"
+                                            ContentSource="Header"                                                    
+                                            Margin="10,2"
+                                            TextBlock.FontSize="14"/>
+                                </Border>
+                                <ControlTemplate.Triggers>
+                                    <Trigger Property="IsSelected" Value="True">
+                                        <Setter TargetName="Border" Property="Background" Value="#eaeef2" />
+                                        <Setter TargetName="ContentSite" Property="TextBlock.Foreground" Value="#253e58"/>
+                                    </Trigger>
+                                    <Trigger Property="IsSelected" Value="False">
+                                        <Setter TargetName="Border" Property="Background" Value="#9babc4" />
+                                        <Setter TargetName="ContentSite" Property="TextBlock.Foreground" Value="White"/>
+                                    </Trigger>
+                                    <MultiTrigger>
+                                        <MultiTrigger.Conditions>
+                                            <Condition Property="IsMouseOver" Value="True"/>
+                                            <Condition Property="IsSelected" Value="False"/>
+                                        </MultiTrigger.Conditions>
+                                        <Setter TargetName="Border" Property="Background" Value="#eaeef2"/>
+                                        <Setter TargetName="ContentSite" Property="TextBlock.Foreground" Value="#253e58"/>
+                                    </MultiTrigger>
+                                </ControlTemplate.Triggers>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Style>
+                <Style TargetType="Border">
+                    <Setter Property="CornerRadius" Value="0 20 20 20"/>
+                </Style>
+            </TabControl.Resources>
+            <TabItem Header="Basic info" Cursor="Hand">
+                <DockPanel Margin="20">
+                    <!-- Request form starts -->
+                    <TextBlock DockPanel.Dock="Top" FontSize="14" FontWeight="Bold" Margin="10,10,10,10" HorizontalAlignment="Left" >
+                        <Run Text="Title"/>
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <TextBox DockPanel.Dock="Top" Name="RequestTitle" 
+                             Text="{Binding ReqTitle, Mode=OneWayToSource}"
+                             Height="30" Margin="10,0,10,10" HorizontalAlignment="Stretch" AutomationProperties.IsRequiredForForm="True" Cursor="IBeam" ></TextBox>
+                    <TextBlock DockPanel.Dock="Top" FontSize="14" FontWeight="Bold" Margin="10,10,10,10" HorizontalAlignment="Left" >
+                        <Run Text="Problem Statement"/>
+                        <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+                    <TextBox DockPanel.Dock="Top" Name="Problem_Statement" 
+                             Text="{Binding ReqStatement, Mode=OneWayToSource}" TextWrapping="Wrap"
+                             Margin="10,0,10,10" HorizontalAlignment="Stretch" AutomationProperties.IsRequiredForForm="True" Cursor="IBeam" ></TextBox>
+                </DockPanel>
+            </TabItem>
+            
+            <TabItem Header="Request details" Cursor="Hand">
+                <StackPanel>
+                    <TextBlock FontSize="14" FontWeight="Bold" Margin="10,10,10,10" HorizontalAlignment="Left" >
+                            <Run Text="Request Type"/>
+                            <Run Text="*" Foreground="Red" />
+                    </TextBlock>
+
+                    <!-- Type Checkboxes -->
+                    <ItemsControl ItemsSource="{Binding RequestTypes}" Height="250" Margin="10,0,10,5" >
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <WrapPanel Orientation="Vertical" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <CheckBox IsChecked="{Binding IsChecked}"
+                                                      Content="{Binding Type}" Margin="0,0,60,0"/>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+
+                    <Grid Margin="10,0,10,10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="9*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <StackPanel Grid.Column="0">
+                                    <Label Content="Is this request to meet a tertiary degree requirement?" FontSize="14" FontWeight="Bold"  HorizontalAlignment="Left" >
+                                    </Label>
+                                </StackPanel>
+                                <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                                    <CheckBox Content="" HorizontalAlignment="Left" VerticalAlignment="Center"  IsChecked="{Binding IsTertiaryReq}" Margin="0,10,0,-0.7"/>
+                                </StackPanel>
+                            </Grid>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="2*" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+
+                                <StackPanel Grid.Column="0">
+                                    <TextBlock FontSize="14" FontWeight="Bold" Margin="90,5,0,0.8" HorizontalAlignment="Left" >
+                            <Run Text="Please indicate priority"/>
+                            <Run Text="*" Foreground="Red" />
+                                    </TextBlock>
+                                </StackPanel>
+                                <!-- Priority Buttons -->
+                                <StackPanel Grid.Column="1" Margin="20,0,0,0">
+                                    <RadioButton  Name="cbLow" Content="Low" IsChecked="True" Command="{Binding Path=PriorityCommand}" CommandParameter="{Binding ElementName=cbLow, Path=Content}"
+                                             ></RadioButton>
+                                    <RadioButton Name="cbMedium" Content="Medium" Command="{Binding Path=PriorityCommand}" CommandParameter="{Binding ElementName=cbMedium, Path=Content}"
+                                              ></RadioButton>
+                                    <RadioButton Name="cbHigh" Content="High" Command="{Binding Path=PriorityCommand}" CommandParameter="{Binding ElementName=cbHigh, Path=Content}"
+                                             ></RadioButton>
+                                    <RadioButton Name="cbCritical" Content="Critical" Command="{Binding Path=PriorityCommand}" CommandParameter="{Binding ElementName=cbCritical, Path=Content}"
+                                             ></RadioButton>
+                                </StackPanel>
+                            </Grid>
+
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </TabItem>
+            
+            <TabItem Header="Contact info" Cursor="Hand">
+                <!-- Lower Form -->
+                <StackPanel Margin="20 30">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Grid.Column="0">
+                            <TextBlock FontSize="14" FontWeight="Bold" Margin="10,10,10,10" HorizontalAlignment="Left" >
+                            <Run Text="First Name"/>
+                            <Run Text="*" Foreground="Red" />
+                            </TextBlock>
+                            <TextBox Name="RequesterFName" Height="30" Margin="10,0,10,10"
+                                 Text="{Binding ReqFName, Mode=OneWayToSource}"
+                                 HorizontalAlignment="Stretch" AutomationProperties.IsRequiredForForm="True" Cursor="IBeam" ></TextBox>
+                            <TextBlock FontSize="14" FontWeight="Bold" Margin="10,10,10,10" HorizontalAlignment="Left" >
+                            <Run Text="Email"/>
+                            <Run Text="*" Foreground="Red" />
+                            </TextBlock>
+                            <TextBox Name="Email" Height="30" Margin="10,0,10,10" 
+                                 Text="{Binding ReqEmail, Mode=OneWayToSource}"
+                                 HorizontalAlignment="Stretch" AutomationProperties.IsRequiredForForm="True" Cursor="IBeam" ></TextBox>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <TextBlock FontSize="14" FontWeight="Bold" Margin="10,10,10,10" HorizontalAlignment="Left" >
+                            <Run Text="Last Name"/>
+                            <Run Text="*" Foreground="Red" />
+                            </TextBlock>
+                            <TextBox Name="RequesterLName" Height="30" Margin="10,0,10,10"
+                                 Text="{Binding ReqLName, Mode=OneWayToSource}"
+                                 HorizontalAlignment="Stretch" AutomationProperties.IsRequiredForForm="True" Cursor="IBeam" ></TextBox>
+                            <TextBlock FontSize="14" FontWeight="Bold" Margin="10,10,10,10" HorizontalAlignment="Left" >
+                            <Run Text="Contact Number"/>
+                            <Run Text="*" Foreground="Red" />
+                            </TextBlock>
+                            <TextBox Name="ContactNumber" Height="30" Margin="10,0,10,10"
+                                 Text="{Binding ReqContact, Mode=OneWayToSource}"
+                                 HorizontalAlignment="Stretch" AutomationProperties.IsRequiredForForm="True" Cursor="IBeam"  ></TextBox>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+
+
+    </DockPanel>
+</Window>
